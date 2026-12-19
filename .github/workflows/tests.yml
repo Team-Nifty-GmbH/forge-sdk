@@ -8,6 +8,10 @@ on:
     paths-ignore: ['**.md', 'docs/**', 'LICENSE']
     branches: [ main, develop ]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ${{ matrix.os }}
